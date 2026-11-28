@@ -17,9 +17,9 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt pylint pytest
-          pip install "werkzeug<3"
+          python -m pip install --upgrade pip --only-binary :all:
+          pip install -r requirements.txt pylint pytest --only-binary :all:
+          pip install "werkzeug<3" --only-binary :all:
 
       - name: Run Pylint
         run: pylint $(git ls-files '*.py')
